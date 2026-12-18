@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>N4 易錯題小測驗</title>
+<meta name="claude:search" content="日文 N4 常見錯誤的互動小測驗網站，給華語學習者使用。每題為單選題，作答後立即顯示正確答案與繁體中文解析，最後顯示成績並可重做答錯的題目。外觀像批改過的作業本，帶有紅筆訂正的風格。類似 JLPT 練習題或文法小測驗。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --paper:#eef3f4; --card:#fbfdfd; --ink:#1b2a41; --sub:#51617a; --line:#c9d8db;
+  --red:#c8102e; --redbg:#fde8eb; --ok:#1d7a52; --okbg:#e2f3ea;
+  --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#121b26;--card:#1a2634;--ink:#e8eef4;--sub:#9fb0c3;--line:#2c3c4f;--red:#ff6b82;--redbg:#3a1d26;--ok:#5fd09b;--okbg:#17342a}
+}
+:root[data-theme="dark"]{--paper:#121b26;--card:#1a2634;--ink:#e8eef4;--sub:#9fb0c3;--line:#2c3c4f;--red:#ff6b82;--redbg:#3a1d26;--ok:#5fd09b;--okbg:#17342a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px;background-attachment:fixed}
+main{max-width:640px;margin:0 auto;padding:28px 18px 56px}
+h1{font-family:var(--serif);font-size:clamp(28px,7vw,38px);line-height:1.3;margin:8px 0 10px}
+h1 .mark{color:var(--red);text-decoration:underline wavy var(--red);text-underline-offset:6px}
+.lead{color:var(--sub);margin:0 0 22px;max-width:34em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 20px}
+.btn{font:inherit;font-weight:500;border:0;border-radius:8px;padding:12px 22px;background:var(--ink);color:var(--paper);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.cats li{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:2px 12px;background:var(--card)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:0 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--sub);margin-bottom:14px}
+.tag{font-size:14px;color:var(--red);font-weight:700}
+.q{font-family:var(--serif);font-size:clamp(21px,5.2vw,26px);line-height:1.6;margin:6px 0 4px}
+.hint{color:var(--sub);font-size:15px;margin:0 0 16px}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{width:100%;text-align:left;font-family:var(--serif);font-size:20px;padding:12px 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--red);background:var(--redbg);text-decoration:line-through var(--red)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:8px;border-left:5px solid var(--ok);background:var(--okbg)}
+.fb.bad{border-color:var(--red);background:var(--redbg)}
+.fb b{display:block;margin-bottom:2px}
+.fb .ja{font-family:var(--serif);font-size:18px}
+.next{margin-top:18px}
+.score{font-family:var(--serif);font-size:56px;line-height:1.1;margin:4px 0}
+.score small{font-size:22px;color:var(--sub)}
+.review{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.review li{border-top:1px dashed var(--line);padding-top:10px;font-size:15px}
+.review .ja{font-family:var(--serif);font-size:17px}
+.stats{margin-top:20px}.stats h3{font-size:16px;margin:0 0 10px}
+.srow{display:grid;grid-template-columns:8em 1fr auto;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}
+.sbar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.sbar i{display:block;height:100%;background:var(--ok)}
+.srow.weak .sbar i{background:var(--red)}.srow.weak .sname{color:var(--red);font-weight:700}
+.sval{font-size:14px;color:var(--sub);white-space:nowrap}
+.stats .tip{margin:10px 0 0;font-size:15px}
+@media (max-width:420px){.srow{grid-template-columns:1fr auto}.sbar{grid-column:1/-1}}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.cheer{margin-top:26px;padding-top:20px;border-top:2px solid var(--red)}
+.cheer .ja{font-family:var(--serif);font-size:clamp(22px,5.5vw,28px);line-height:1.5;margin:0 0 8px}
+.cheer p{margin:0 0 8px}
+.cheer .sign{color:var(--sub);font-size:15px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media print{body{background:#fff}}
+.dl{margin-top:22px;padding:16px;border:1.5px dashed var(--ink);border-radius:8px}
+.dl p{margin:0 0 10px}.dl small{display:block;color:var(--sub);margin-top:8px}
+.cats li{border:0;padding:0;background:none}
+.chip{position:relative;display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size:15px;border:1.5px solid var(--line);border-radius:99px;padding:5px 14px;background:var(--card)}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip:has(input:checked){border-color:var(--red);background:var(--redbg);font-weight:500}
+.chip:has(input:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.chip b{font-weight:400;color:var(--sub)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+a.btn{display:inline-block;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <section id="start">
+    <h1>N4 <span class="mark">易錯題</span>小測驗</h1>
+    <p class="lead">這些是 N4 階段最常見的錯誤。每題作答後馬上看到解析，答錯的題目可以再練一次。</p>
+    <p class="hint" style="margin:0 0 8px">選擇想練習的分類，可以複選：</p>
+    <ul class="cats" id="catList"></ul>
+    <div class="card">
+      <p style="margin:0 0 14px">已選 <b id="total"></b> 題，題目與選項順序每次都會重新排列。</p>
+      <div class="row" style="margin-top:0"><button class="btn" id="go">開始測驗</button><button class="btn ghost" id="all" type="button">全選／全不選</button></div>
+    </div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="meta"><span id="count"></span><span id="liveScore"></span></div>
+    <div class="card">
+      <div class="tag" id="cat"></div>
+      <p class="q" id="q"></p>
+      <p class="hint" id="hint"></p>
+      <ul class="opts" id="opts"></ul>
+      <div id="fb" hidden></div>
+      <button class="btn next" id="next" hidden>下一題</button>
+    </div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="card">
+      <div class="tag">測驗完成</div>
+      <div class="score"><span id="sc"></span><small> / <span id="sc2"></span></small></div>
+      <p id="msg" style="margin:0"></p>
+      <div class="stats" id="stats"></div>
+      <ul class="review" id="review"></ul>
+      <div class="row">
+        <button class="btn" id="again" hidden>重做答錯的題目</button>
+        <button class="btn ghost" id="restart">再測一次</button>
+        <button class="btn ghost" id="choose">重新選分類</button>
+      </div>
+      <div class="dl" id="dl">
+        <p><b>學習資源下載：</b>我整理的手寫筆記（單字、文法、問題合集）都放在這個雲端資料夾，可以免費瀏覽與下載。</p>
+        <a class="btn" href="https://drive.google.com/drive/folders/126qdmuFQnKZaEbs2KNXmVTgxCZ5yNIU6?usp=sharing" target="_blank" rel="noopener noreferrer">開啟雲端資料夾</a>
+        <small>筆記為個人學習整理，內容參考「みんなの日本語」教材與網路教學影片，僅供學習使用，請勿轉載或販售。</small>
+      </div>
+      <div class="cheer">
+        <p class="ja">今日から、始めよう。</p>
+        <p>犯錯不是學不好，而是正在學。每一個被紅筆圈起來的地方，都是你離下一個等級更近的證明。</p>
+        <p>學語言不需要等到準備好，也不需要一次學很多。今天多記一個單字、多寫一句日文，就已經在前進了。</p>
+        <p class="sign">現在就是最好的開始，一起加油！</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+var BANK=[
+{
+"c": "助詞",
+"q": "図書館（　）勉強します。",
+"h": "在圖書館讀書",
+"o": [
+"で",
+"に",
+"を",
+"が"
+],
+"a": 0,
+"e": "動作發生的場所用「で」。「に」用在存在的地點或移動的目的地。",
+"ok": "図書館で勉強します。"
+},
+{
+"c": "助詞",
+"q": "教室（　）学生が います。",
+"h": "教室裡有學生",
+"o": [
+"に",
+"で",
+"を",
+"へ"
+],
+"a": 0,
+"e": "表示人或物存在的地點用「に」（います／あります）。",
+"ok": "教室に学生がいます。"
+},
+{
+"c": "助詞",
+"q": "公園（　）散歩します。",
+"h": "在公園散步",
+"o": [
+"を",
+"で",
+"に",
+"が"
+],
+"a": 0,
+"e": "「散歩する」這類經過、移動的場所用「を」。",
+"ok": "公園を散歩します。"
+},
+{
+"c": "助詞",
+"q": "私は犬（　）好きです。",
+"h": "我喜歡狗",
+"o": [
+"が",
+"を",
+"に",
+"で"
+],
+"a": 0,
+"e": "「好き」「嫌い」「上手」「できる」的對象用「が」，不是「を」。",
+"ok": "私は犬が好きです。"
+},
+{
+"c": "助詞",
+"q": "毎朝 7時（　）起きます。",
+"h": "每天早上 7 點起床",
+"o": [
+"に",
+"で",
+"を",
+"から"
+],
+"a": 0,
+"e": "具體的時刻用「に」。像「毎朝」「今日」這類沒有具體時間點的詞，不加「に」。",
+"ok": "毎朝7時に起きます。"
+},
+{
+"c": "動詞變化",
+"q": "「飲む」的て形是？",
+"h": "",
+"o": [
+"飲んで",
+"飲みて",
+"飲って",
+"飲いて"
+],
+"a": 0,
+"e": "む、ぶ、ぬ結尾的動詞，て形變成「んで」。",
+"ok": "飲んで"
+},
+{
+"c": "動詞變化",
+"q": "「行く」的て形是？",
+"h": "這是例外",
+"o": [
+"行って",
+"行いて",
+"行んで",
+"行きて"
+],
+"a": 0,
+"e": "一般「く」結尾會變成「いて」（書く→書いて），但「行く」是例外，要記成「行って」。",
+"ok": "行って"
+},
+{
+"c": "形容詞・句型",
+"q": "昨日は天気が（　）。",
+"h": "昨天天氣不好",
+"o": [
+"よくなかったです",
+"いくなかったです",
+"よいじゃなかったです",
+"よくないでした"
+],
+"a": 0,
+"e": "「いい」變化時要還原成「よい」：よくない、よかった、よくなかった。い形容詞不能用「じゃ」，也不能接「ないでした」。",
+"ok": "昨日は天気がよくなかったです。"
+},
+{
+"c": "形容詞・句型",
+"q": "きれい（　）花ですね。",
+"h": "好漂亮的花",
+"o": [
+"な",
+"い",
+"の",
+"だ"
+],
+"a": 0,
+"e": "「きれい」是な形容詞，修飾名詞時要加「な」。它長得像い形容詞，是常見的陷阱。",
+"ok": "きれいな花ですね。"
+},
+{
+"c": "動詞變化",
+"q": "ドアが（　）います。",
+"h": "門是開著的狀態",
+"o": [
+"開いて",
+"開けて",
+"開きて",
+"開くて"
+],
+"a": 0,
+"e": "描述「門自己是開著」的狀態用自動詞「開く」。「開けて」是他動詞（有人去打開），要說「ドアを開けています」。",
+"ok": "ドアが開いています。"
+},
+{
+"c": "形容詞・句型",
+"q": "日本へ行った（　）があります。",
+"h": "我去過日本",
+"o": [
+"こと",
+"もの",
+"とき",
+"ところ"
+],
+"a": 0,
+"e": "「V た形＋ことがある」表示過去的經驗。",
+"ok": "日本へ行ったことがあります。"
+},
+{
+"c": "形容詞・句型",
+"q": "明日までに 宿題を（　）。",
+"h": "明天前必須寫完功課",
+"o": [
+"しなければなりません",
+"しないければなりません",
+"しなくてなりません",
+"しないなければなりません"
+],
+"a": 0,
+"e": "「ない」形去掉「い」再接「ければ」：しない→しなければなりません。常見錯誤是直接把「ない」留著。",
+"ok": "宿題をしなければなりません。"
+},
+{
+"c": "形容詞・句型",
+"q": "食べ物は（　）です。（不想吃）",
+"h": "「想吃」是 V ます形去ます＋たい",
+"o": [
+"食べたくない",
+"食べないたい",
+"食べたいない",
+"食べるたくない"
+],
+"a": 0,
+"e": "「〜たい」本身是い形容詞，否定時變成「〜たくない」。",
+"ok": "食べたくないです。"
+},
+{
+"c": "形容詞・句型",
+"q": "友達が私に 本を（　）。",
+"h": "朋友給了我書",
+"o": [
+"くれました",
+"あげました",
+"もらいました",
+"やりました"
+],
+"a": 0,
+"e": "別人給「我」或我方的人，用「くれる」。「あげる」是我給別人，「もらう」是我從別人那裡得到（主詞要是我）。",
+"ok": "友達が私に本をくれました。"
+},
+{
+"c": "筆記單字",
+"q": "となりの部屋から ピアノの 音が（　）。",
+"h": "聲音自然傳進耳朵，聽得到鋼琴聲",
+"o": [
+"聞こえます",
+"聞きます",
+"聞かせます",
+"聞かれます"
+],
+"a": 0,
+"e": "「聞こえます」是聲音自然傳入耳中（聽得見），助詞用「が」。「聞きます」是有意識地去聽，助詞用「を」。同類的還有「見えます」（看得見）：山が見えます。",
+"ok": "となりの部屋からピアノの音が聞こえます。"
+},
+{
+"c": "筆記單字",
+"q": "うちで ねこを（　）います。",
+"h": "家裡養了一隻貓",
+"o": [
+"飼って",
+"買って",
+"貸して",
+"書いて"
+],
+"a": 0,
+"e": "「飼います」是飼養（動物），「買います」是購買，兩者都唸「かいます」，只能靠漢字分辨。「飼」有「食」字旁，可以聯想成「給食物養著」。",
+"ok": "うちでねこを飼っています。"
+},
+{
+"c": "筆記文法與敬語",
+"q": "健康が維持できる（　）、毎日運動しています。",
+"h": "為了能維持健康（前面是可能形）",
+"o": [
+"ように",
+"ために",
+"のに",
+"ので"
+],
+"a": 0,
+"e": "前面是可能形或ない形（非意志動詞）時，表示目的用「ように」；前面是意志動詞（維持する）才用「ために」。對照：健康を維持するために／健康が維持できるように。",
+"ok": "健康が維持できるように、毎日運動しています。"
+},
+{
+"c": "筆記文法與敬語",
+"q": "電子レンジは食べ物を温める（　）便利です。",
+"h": "微波爐用來加熱食物很方便",
+"o": [
+"のに",
+"ために",
+"ように",
+"ので"
+],
+"a": 0,
+"e": "「V辞書形＋のに」表示用途或評價，後面常接「使います」「便利です」「役に立ちます」。「ために」多用在目的加意志行為（健康のために運動する）。",
+"ok": "電子レンジは食べ物を温めるのに便利です。"
+},
+{
+"c": "筆記文法與敬語",
+"q": "最近やっと簡単な漢字が読める（　）なりました。",
+"h": "最近終於變得能讀簡單的漢字",
+"o": [
+"ように",
+"ことに",
+"ために",
+"ほどに"
+],
+"a": 0,
+"e": "「V辞書形／ない形＋ようになりました」表示能力或習慣的變化（以前不能，現在能了）。「ことになりました」是「決定、安排」，意思不同。",
+"ok": "最近やっと簡単な漢字が読めるようになりました。"
+},
+{
+"c": "筆記文法與敬語",
+"q": "健康のために、夜11時までに寝る（　）。",
+"h": "每天努力在十一點前睡（持續的努力）",
+"o": [
+"ようにしています",
+"ようになりました",
+"ようにしてください",
+"ようでした"
+],
+"a": 0,
+"e": "「V辞書形／ない形＋ようにしています」是習慣性、持續性的努力；「ようになりました」是變化已經發生的結果，兩者不要混淆。",
+"ok": "健康のために、夜11時までに寝るようにしています。"
+},
+{
+"c": "動詞變化",
+"q": "私は息子を塾に（　）います。",
+"h": "我讓兒子去補習班上課",
+"o": [
+"通わせて",
+"通って",
+"通らせて",
+"通せて"
+],
+"a": 0,
+"e": "使役形：五段動詞把「う段」改成「あ段」再加「せる」。「通う」以「う」結尾，要變成「通わ」＋せる＝通わせる，不是「通らせる」。「息子を」的「を」表示被使役的人。",
+"ok": "私は息子を塾に通わせています。"
+},
+{
+"c": "筆記文法與敬語",
+"q": "明日、先生のお宅に（　）。",
+"h": "我要去拜訪老師家（用謙讓語）",
+"o": [
+"伺います",
+"参ります",
+"いらっしゃいます",
+"行かれます"
+],
+"a": 0,
+"e": "「伺う」是謙讓語，動作的對象（老師）是要尊敬的人。「参る」是丁重語，只是對聽者客氣，對象不必是尊敬的人（例：図書館に参りました）。「いらっしゃる」「行かれる」是尊敬語，用來抬高對方，不能用在自己身上。",
+"ok": "明日、先生のお宅に伺います。"
+},
+{
+"c": "助詞",
+"q": "毎朝、橋（　）渡って学校へ行きます。",
+"h": "走過橋去上學",
+"o": [
+"を",
+"に",
+"で",
+"が"
+],
+"a": 0,
+"e": "經過、通過的場所用「を」，例如「橋を渡る」「道を歩く」。",
+"ok": "毎朝、橋を渡って学校へ行きます。"
+},
+{
+"c": "助詞",
+"q": "駅で友達（　）会いました。",
+"h": "在車站遇到朋友",
+"o": [
+"に",
+"を",
+"が",
+"で"
+],
+"a": 0,
+"e": "「会う」的對象用「に」，不是「を」。（「駅で」的「で」是地點，空格要填的是對象。）",
+"ok": "駅で友達に会いました。"
+},
+{
+"c": "助詞",
+"q": "ここから山（　）見えます。",
+"h": "從這裡看得到山",
+"o": [
+"が",
+"を",
+"に",
+"で"
+],
+"a": 0,
+"e": "「見えます」「聞こえます」是自然看到、聽到，對象用「が」；主動去看才用「を」（山を見ます）。",
+"ok": "ここから山が見えます。"
+},
+{
+"c": "助詞",
+"q": "新宿で電車（　）降りました。",
+"h": "在新宿下了電車",
+"o": [
+"を",
+"に",
+"で",
+"が"
+],
+"a": 0,
+"e": "「降りる」「出る」這類離開某處的動詞，離開的地點用「を」，例如「電車を降りる」「家を出る」。",
+"ok": "新宿で電車を降りました。"
+},
+{
+"c": "助詞",
+"q": "はし（　）ごはんを食べます。",
+"h": "用筷子吃飯",
+"o": [
+"で",
+"を",
+"に",
+"と"
+],
+"a": 0,
+"e": "表示工具、手段用「で」。",
+"ok": "はしでごはんを食べます。"
+},
+{
+"c": "動詞變化",
+"q": "「泳ぐ」的て形是？",
+"h": "",
+"o": [
+"泳いで",
+"泳って",
+"泳んで",
+"泳きて"
+],
+"a": 0,
+"e": "「ぐ」結尾的動詞，て形變成「いで」（「ぐ」是濁音，所以接「で」）。",
+"ok": "泳いで"
+},
+{
+"c": "動詞變化",
+"q": "「待つ」的て形是？",
+"h": "",
+"o": [
+"待って",
+"待ちて",
+"待んで",
+"待いて"
+],
+"a": 0,
+"e": "「う、つ、る」結尾的動詞，て形都變成「って」。",
+"ok": "待って"
+},
+{
+"c": "動詞變化",
+"q": "このきのこは（　）ます。",
+"h": "「食べる」的可能形（可以吃）",
+"o": [
+"食べられ",
+"食べれ",
+"食べえ",
+"食べさせ"
+],
+"a": 0,
+"e": "一段動詞的可能形是去掉「る」加「られる」：食べる→食べられる。省略「ら」的「食べれる」是口語（ら抜き言葉），考試與書寫用「食べられる」。",
+"ok": "このきのこは食べられます。"
+},
+{
+"c": "動詞變化",
+"q": "「来る」的ない形，讀音是？",
+"h": "",
+"o": [
+"こない",
+"きない",
+"くない",
+"こらない"
+],
+"a": 0,
+"e": "「来る」的ない形是「来ない」，唸「こない」；ます形才唸「き」（来ます）。",
+"ok": "来ない（こない）"
+},
+{
+"c": "動詞變化",
+"q": "日本語で電話が（　）ますか。",
+"h": "「する」的可能形",
+"o": [
+"でき",
+"され",
+"しられ",
+"せ"
+],
+"a": 0,
+"e": "「する」的可能形是「できる」，對象用「が」。",
+"ok": "日本語で電話ができますか。"
+},
+{
+"c": "動詞變化",
+"q": "部屋の電気が（　）います。",
+"h": "燈是亮著的狀態",
+"o": [
+"ついて",
+"つけて",
+"つきて",
+"つくて"
+],
+"a": 0,
+"e": "描述「燈自己亮著」的狀態用自動詞「つく」；有人去打開用他動詞「つける」，要說「電気をつけています」。",
+"ok": "部屋の電気がついています。"
+},
+{
+"c": "形容詞・句型",
+"q": "先生が私に辞書を（　）。",
+"h": "老師送了我一本字典",
+"o": [
+"くださいました",
+"いただきました",
+"さしあげました",
+"やりました"
+],
+"a": 0,
+"e": "別人（尊敬的人）給我，用「くださる」。「いただく」是我從尊敬的人那裡得到，主詞要是我；「さしあげる」是我給尊敬的人。",
+"ok": "先生が私に辞書をくださいました。"
+},
+{
+"c": "形容詞・句型",
+"q": "この料理はあまり（　）ないです。",
+"h": "這道菜不太好吃",
+"o": [
+"おいしく",
+"おいしい",
+"おいしくて",
+"おいしかっ"
+],
+"a": 0,
+"e": "い形容詞的否定是把「い」變成「く」再加「ない」：おいしい→おいしくない。",
+"ok": "この料理はあまりおいしくないです。"
+},
+{
+"c": "形容詞・句型",
+"q": "雨が降っ（　）、行きます。",
+"h": "即使下雨也要去",
+"o": [
+"ても",
+"たら",
+"ので",
+"のに"
+],
+"a": 0,
+"e": "「V て形＋も」表示「即使…也…」。「たら」是「如果…的話」，語意不同。",
+"ok": "雨が降っても、行きます。"
+},
+{
+"c": "形容詞・句型",
+"q": "Ａ：もう昼ごはんを食べましたか。Ｂ：いいえ、（　）食べていません。",
+"h": "還沒吃",
+"o": [
+"まだ",
+"もう",
+"よく",
+"すぐ"
+],
+"a": 0,
+"e": "「まだ＋否定」表示「還沒…」；「もう＋肯定過去」表示「已經…了」。",
+"ok": "いいえ、まだ食べていません。"
+},
+{
+"c": "筆記單字",
+"q": "道で財布を（　）ました。",
+"h": "在路上撿到錢包",
+"o": [
+"拾い",
+"落とし",
+"忘れ",
+"探し"
+],
+"a": 0,
+"e": "「拾います」是撿起來；「落とします」是弄掉，「忘れます」是忘記，「探します」是尋找。（第 26 課）",
+"ok": "道で財布を拾いました。"
+},
+{
+"c": "筆記單字",
+"q": "もう8時5分前です。急げば、まだ会議に（　）。",
+"h": "現在趕快去還來得及",
+"o": [
+"間に合います",
+"遅れます",
+"会います",
+"出会います"
+],
+"a": 0,
+"e": "「間に合います」是來得及、趕得上；相反是「間に合いません」或「遅れます」（遲到）。常見錯誤是誤寫成「会います」。（第 26 課）",
+"ok": "急げば、まだ会議に間に合います。"
+},
+{
+"c": "筆記單字",
+"q": "駅の前に新しい道が（　）。",
+"h": "車站前新開了一條路",
+"o": [
+"できました",
+"作りました",
+"建てました",
+"開きました"
+],
+"a": 0,
+"e": "「道ができる」是出現、完成了（自動詞），主詞「道」用「が」。「作ります」「建てます」是人去做、去蓋。（第 27 課）",
+"ok": "駅の前に新しい道ができました。"
+},
+{
+"c": "筆記單字",
+"q": "あそこに高いビルを（　）います。",
+"h": "那裡正在蓋大樓",
+"o": [
+"建てて",
+"立てて",
+"建って",
+"貸して"
+],
+"a": 0,
+"e": "「建てます」是蓋建築物（第 27 課）；「立てます」是把東西豎起來，兩個都唸「たてます」，要靠漢字分辨。「建って」是自動詞，前面要用「が」。",
+"ok": "あそこに高いビルを建てています。"
+},
+{
+"c": "筆記單字",
+"q": "私は（　）食べられます。好き嫌いがありません。",
+"h": "什麼都吃",
+"o": [
+"何でも",
+"何も",
+"何か",
+"何が"
+],
+"a": 0,
+"e": "「疑問詞＋でも」表示「無論…都…」：いつでも、どこでも、だれでも、何でも。（第 26 課）",
+"ok": "私は何でも食べられます。"
+},
+{
+"c": "筆記單字",
+"q": "荷物を家まで（　）ください。",
+"h": "請把行李送到家裡",
+"o": [
+"届けて",
+"届いて",
+"届きて",
+"届かれて"
+],
+"a": 0,
+"e": "「届けます」是送達（他動詞，要有人去送）；「届きます」是送到了（自動詞）。（第 48 課）",
+"ok": "荷物を家まで届けてください。"
+},
+{
+"c": "筆記單字",
+"q": "この本は（　）持って帰ってください。",
+"h": "請隨意帶回去",
+"o": [
+"自由に",
+"自由な",
+"自由で",
+"自由だ"
+],
+"a": 0,
+"e": "「自由」是な形容詞，修飾動詞時用「に」，意思是「隨意地」。（第 48 課）",
+"ok": "この本は自由に持って帰ってください。"
+},
+{
+"c": "筆記單字",
+"q": "今日は（　）暑いですね。",
+"h": "今天相當熱呢",
+"o": [
+"ずいぶん",
+"ぜひ",
+"たぶん",
+"ゆっくり"
+],
+"a": 0,
+"e": "「ずいぶん」是「相當、非常」，用在程度比預期高的時候；「ぜひ」是務必，「たぶん」是大概，「ゆっくり」是慢慢地。（第 26 課）",
+"ok": "今日はずいぶん暑いですね。"
+},
+{
+"c": "筆記文法與敬語",
+"q": "寝坊し（　）ように、目覚まし時計をセットしましょう。",
+"h": "為了不要睡過頭",
+"o": [
+"ない",
+"なかった",
+"ません",
+"ないで"
+],
+"a": 0,
+"e": "表示「為了不要…」用「V ない形＋ように」。",
+"ok": "寝坊しないように、目覚まし時計をセットしましょう。"
+},
+{
+"c": "筆記文法與敬語",
+"q": "上司は部下を会議に（　）。",
+"h": "上司讓部下參加會議",
+"o": [
+"参加させました",
+"参加されました",
+"参加しました",
+"参加できました"
+],
+"a": 0,
+"e": "使役形「〜させる」表示「讓某人做…」，被使役的人（部下）用「を」；「参加する」→「参加させる」。",
+"ok": "上司は部下を会議に参加させました。"
+},
+{
+"c": "筆記文法與敬語",
+"q": "申し訳ありません。ただ今席を外して（　）。",
+"h": "對客人說：目前不在位子上（丁重語）",
+"o": [
+"おります",
+"いらっしゃいます",
+"おいでになります",
+"ございます"
+],
+"a": 0,
+"e": "「います」的丁重語是「おります」，用來對聽者客氣地說明自己這邊的狀況。「いらっしゃいます」「おいでになります」是尊敬語，不能用在自己人身上。",
+"ok": "申し訳ありません。ただ今席を外しております。"
+},
+{
+"c": "筆記文法與敬語",
+"q": "お手伝い（　）ます。",
+"h": "我來幫您（謙讓表現）",
+"o": [
+"いたし",
+"なさい",
+"ください",
+"くださり"
+],
+"a": 0,
+"e": "「お＋V ます形＋いたします」是謙讓語的基本句型，用在自己的動作：お手伝いいたします、ご連絡いたします。",
+"ok": "お手伝いいたします。"
+},
+{
+"c": "筆記文法與敬語",
+"q": "社長はもうお帰り（　）ました。",
+"h": "社長已經回去了（尊敬語）",
+"o": [
+"になり",
+"いたし",
+"し",
+"くださり"
+],
+"a": 0,
+"e": "尊敬語的句型是「お＋V ます形＋になります」，抬高對方的動作：お帰りになりました。「いたします」是謙讓語，用在自己的動作。",
+"ok": "社長はもうお帰りになりました。"
+}
+];
+var $=function(i){return document.getElementById(i)};
+var pool,idx,score,wrong,cur,stats={};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function show(id){["start","quiz","end"].forEach(function(s){$(s).hidden=s!==id});window.scrollTo(0,0)}
+function begin(list){pool=shuffle(list);idx=0;score=0;wrong=[];stats={};show("quiz");render()}
+function render(){
+  cur=pool[idx];
+  $("count").textContent="第 "+(idx+1)+" / "+pool.length+" 題";
+  $("liveScore").textContent="答對 "+score+" 題";
+  $("prog").style.width=(idx/pool.length*100)+"%";
+  $("cat").textContent=cur.c;
+  $("q").textContent=cur.q;
+  $("hint").textContent=cur.h;
+  $("hint").hidden=!cur.h;
+  $("fb").hidden=true;$("next").hidden=true;
+  var ul=$("opts");ul.innerHTML="";
+  shuffle(cur.o.map(function(t,i){return{t:t,r:i===cur.a}})).forEach(function(op){
+    var li=document.createElement("li"),b=document.createElement("button");
+    b.className="opt";b.textContent=op.t;b.type="button";
+    b.onclick=function(){answer(b,op.r)};
+    li.appendChild(b);ul.appendChild(li)});
+}
+function answer(btn,ok){
+  var bs=document.querySelectorAll(".opt");
+  bs.forEach(function(b){b.disabled=true});
+  var rightText=cur.o[cur.a];
+  bs.forEach(function(b){if(b.textContent===rightText)b.classList.add("right")});
+  var st=stats[cur.c]||(stats[cur.c]={n:0,r:0});st.n++;
+  if(ok){score++;st.r++}else{btn.classList.add("wrong");wrong.push(cur)}
+  var fb=$("fb");fb.className="fb"+(ok?"":" bad");
+  fb.innerHTML="";
+  var t=document.createElement("b");t.textContent=ok?"答對了":"答錯了，正確答案是「"+rightText+"」";
+  var ja=document.createElement("div");ja.className="ja";ja.textContent=cur.ok;
+  var ex=document.createElement("div");ex.textContent=cur.e;
+  fb.appendChild(t);fb.appendChild(ja);fb.appendChild(ex);fb.hidden=false;
+  $("liveScore").textContent="答對 "+score+" 題";
+  $("next").textContent=idx===pool.length-1?"看成績":"下一題";
+  $("next").hidden=false;$("next").focus();
+}
+function renderStats(){
+  var box=$("stats");box.innerHTML="";
+  var ks=Object.keys(stats);if(!ks.length)return;
+  var rate=function(k){return stats[k].r/stats[k].n};
+  var min=Math.min.apply(null,ks.map(rate));
+  var multi=ks.length>1&&min<1;
+  var h3=document.createElement("h3");h3.textContent="各分類答對率";box.appendChild(h3);
+  var weak=[];
+  ks.forEach(function(k){
+    var r=rate(k),isWeak=multi&&r===min;if(isWeak)weak.push(k);
+    var row=document.createElement("div");row.className="srow"+(isWeak?" weak":"");
+    var nm=document.createElement("span");nm.className="sname";nm.textContent=k+(isWeak?"（最弱）":"");
+    var bar=document.createElement("div");bar.className="sbar";
+    var fill=document.createElement("i");fill.style.width=Math.round(r*100)+"%";bar.appendChild(fill);
+    var val=document.createElement("span");val.className="sval";val.textContent=stats[k].r+" / "+stats[k].n+"（"+Math.round(r*100)+"%）";
+    row.appendChild(nm);row.appendChild(bar);row.appendChild(val);box.appendChild(row)});
+  var tip=document.createElement("p");tip.className="tip";
+  if(multi)tip.textContent="建議先複習："+weak.join("、")+"。可以按「重新選分類」，只練習這一類。";
+  else if(min===1)tip.textContent="每個分類都全對，很棒！";
+  else tip.textContent="可以按「重新選分類」，挑其他分類繼續練習。";
+  box.appendChild(tip);
+}
+function finish(){
+  $("prog").style.width="100%";
+  show("end");
+  $("sc").textContent=score;$("sc2").textContent=pool.length;
+  var r=score/pool.length;
+  $("msg").textContent=r===1?"全對！這些易錯點你都掌握了。":r>=0.7?"很不錯，下面是需要再留意的題目。":"沒關係，答錯的地方就是進步空間，看看解析再練一次。";
+  renderStats();
+  var rv=$("review");rv.innerHTML="";
+  wrong.forEach(function(w){
+    var li=document.createElement("li");
+    var a=document.createElement("div");a.className="ja";a.textContent=w.ok;
+    var b=document.createElement("div");b.textContent=w.e;
+    li.appendChild(a);li.appendChild(b);rv.appendChild(li)});
+  $("again").hidden=wrong.length===0;
+}
+var cats=[];BANK.forEach(function(b){if(cats.indexOf(b.c)<0)cats.push(b.c)});
+cats.forEach(function(k){var n=BANK.filter(function(b){return b.c===k}).length;var li=document.createElement("li"),lb=document.createElement("label"),inp=document.createElement("input"),sp=document.createElement("b");lb.className="chip";inp.type="checkbox";inp.checked=true;inp.value=k;inp.onchange=refresh;sp.textContent=n+" 題";lb.appendChild(inp);lb.appendChild(document.createTextNode(k+" "));lb.appendChild(sp);li.appendChild(lb);$("catList").appendChild(li)});
+function pick(){var on=[].filter.call(document.querySelectorAll("#catList input"),function(i){return i.checked}).map(function(i){return i.value});return BANK.filter(function(b){return on.indexOf(b.c)>-1})}
+function refresh(){var n=pick().length;$("total").textContent=n;$("go").disabled=n===0}
+refresh();
+$("go").onclick=function(){begin(pick())};
+$("all").onclick=function(){var ins=document.querySelectorAll("#catList input");var any=[].some.call(ins,function(i){return i.checked});[].forEach.call(ins,function(i){i.checked=!any});refresh()};
+$("choose").onclick=function(){show("start")};
+$("next").onclick=function(){idx++;idx<pool.length?render():finish()};
+$("again").onclick=function(){begin(wrong)};
+$("restart").onclick=function(){begin(pick())};
+</script>
+</body>
+</html>
